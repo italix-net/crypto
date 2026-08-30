@@ -1,0 +1,51 @@
+{
+    "name": "italix/crypto",
+    "description": "Signed expiring tokens, authenticated encryption and fixed-window rate limiting, with key rotation built in",
+    "type": "library",
+    "license": "MPL-2.0",
+    "version": "2.0.0",
+    "keywords": [
+        "crypto",
+        "hmac",
+        "signed-tokens",
+        "encryption",
+        "rate-limiting",
+        "sodium"
+    ],
+    "homepage": "https://github.com/italix-net/crypto",
+    "authors": [
+        {
+            "name": "Italix",
+            "email": "info@italix.net"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "ext-hash": "*",
+        "ext-json": "*",
+        "italix/contracts": "^2.0"
+    },
+    "suggest": {
+        "ext-sodium": "Required by Cipher; bundled with PHP >= 7.2",
+        "ext-pdo": "Required by PdoStore, the only limiter store that survives a request"
+    },
+    "require-dev": {
+        "italix/testing": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Italix\\Crypto\\": ""
+        },
+        "files": [
+            "functions.php"
+        ]
+    },
+    "scripts": {
+        "test": [
+            "php tests/SignerTest.php",
+            "php tests/LimiterTest.php"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
